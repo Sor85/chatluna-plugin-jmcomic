@@ -9,5 +9,5 @@
     "rootDir": ".",
     "types": ["node", "react", "react-dom"]
   },
-  "include": ["client"]
+  "include": ["client", "src/yml.d.ts"]
 }

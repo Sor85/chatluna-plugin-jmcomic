@@ -56,7 +56,7 @@ describe('ui-kit 配置控件', () => {
   })
   it('卡片选项独占标题下方整行，不与标题竞争横向空间', async () => {
     await mount()
-    const row = container.querySelector('[data-schema-path="fileMethod"] [data-schema-field-row]')
+    const row = container.querySelector('[data-jmcomic-file-method] [data-schema-field-row]')
     const body = row?.querySelector(':scope > .col-span-full')
     expect(body?.classList.contains('row-start-2')).toBe(true)
     expect(body?.className).not.toContain('schema-field:row-start-1')

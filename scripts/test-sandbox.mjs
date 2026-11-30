@@ -19,6 +19,7 @@ const { SandboxTestSpaceService } = await import(`${host}/external/onebot-sandbo
 const { default: Permissions } = await load('@chatluna/permission')
 const { default: Tools } = await load('@chatluna/tool')
 const { ChatService } = await load('@chatluna/chat')
+const { default: Routing } = await load('@chatluna/routing')
 const { default: Server } = await load('@cordisjs/plugin-server')
 const plugin = await import(`${host}/external/jmcomic/lib/index.js`)
 const { createFixture } = await import(`${host}/external/jmcomic/tests/support/fixture.ts`)
@@ -31,6 +32,8 @@ const logs = captureLogs(app)
 await app.ready()
 await app.plugin(Permissions, {})
 await app.plugin(Tools, {})
+// Satori Session 的 conversation 由 routing 规则推导，chat.bind 需要它
+await app.plugin(Routing, {})
 await app.plugin(Server, { host: '127.0.0.1', port: 0 })
 const origin = `http://127.0.0.1:${app.server._http.address().port}`
 app.provide('http', (url, options) => fixture.request(url, {
@@ -42,7 +45,7 @@ await app.plugin(InboundChat, {})
 const sessions = new Map()
 app.on('message', (session) => {
   sessions.set(`${session.selfId}:${session.channelId}`, session)
-  app.chat.bind(session.route.id, session)
+  app.chat.bind(session)
 })
 app.middleware(() => {})
 const runtimeBots = new SandboxRuntimeBotRegistry()
